@@ -360,6 +360,67 @@ body {
   gap: 6px;
 }
 
+/* ===== Meso Badge (in hero card) ===== */
+.meso-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--teal-dim);
+  border: 1px solid var(--teal-glow);
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.meso-badge-week {
+  font-weight: 800;
+  color: var(--teal);
+  letter-spacing: 0.04em;
+}
+
+.meso-badge-detail {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.meso-badge-cue {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-style: italic;
+  margin-bottom: 14px;
+  line-height: 1.4;
+}
+
+.meso-reset-btn {
+  display: block;
+  margin-top: 10px;
+  padding: 8px 0;
+  width: 100%;
+  background: transparent;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.meso-reset-btn:hover, .meso-reset-btn:active {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.meso-cycle-info {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 8px;
+}
+
 /* ===== Workout Log ===== */
 .log-card {
   background: var(--bg-card);
@@ -1146,11 +1207,13 @@ body {
   <!-- ===== 4. MESOCYCLE PROGRESS ===== -->
   <section class="section">
     <div class="card">
-      <div class="card-title">Mesocycle Progress</div>
+      <div class="card-title">Mesocycle Progress — 4-Week Cycle</div>
       <div class="meso-weeks" id="mesoWeeks"></div>
       <div class="meso-bar-track">
         <div class="meso-bar-fill" id="mesoBar"></div>
       </div>
+      <div class="meso-cycle-info" id="mesoCycleInfo"></div>
+      <button class="meso-reset-btn" id="mesoResetBtn">Restart Cycle from Week 1</button>
     </div>
   </section>
 
@@ -1489,13 +1552,39 @@ body {
   ];
 
   const MESO_WEEKS = [
-    { num: 'Wk 1', name: 'Intro', detail: '80% · 3 RIR' },
-    { num: 'Wk 2', name: 'Building', detail: '90% · 2 RIR' },
-    { num: 'Wk 3', name: 'Peak', detail: '100% · 0-1 RIR' },
-    { num: 'Wk 4', name: 'Deload', detail: '50-60% · 4-5 RIR' },
+    { num: 'Wk 1', name: 'Intro', detail: '80% · 3 RIR', intensity: '80%', rir: '3 RIR', cue: 'Ease in — focus on form, build volume tolerance' },
+    { num: 'Wk 2', name: 'Building', detail: '90% · 2 RIR', intensity: '90%', rir: '2 RIR', cue: 'Push harder — add reps or slight weight from Week 1' },
+    { num: 'Wk 3', name: 'Peak', detail: '100% · 0-1 RIR', intensity: '100%', rir: '0-1 RIR', cue: 'All out — hit PRs, push to near failure on every set' },
+    { num: 'Wk 4', name: 'Deload', detail: '50-60% · 4-5 RIR', intensity: '50-60%', rir: '4-5 RIR', cue: 'Active recovery — half the weight, half the sets, let your body rebuild' },
   ];
 
-  const CURRENT_MESO_WEEK = 0; // 0-indexed, Week 1
+  // Auto-calculate mesocycle week from a stored start date
+  // The cycle repeats every 4 weeks forever
+  function getMesoStartDate() {
+    var saved = _store.getItem('gym-meso-start');
+    if (saved) return new Date(saved);
+    // Default: find the most recent Monday that starts a 4-week cycle
+    // Use today's date to anchor Week 1 starting this coming Monday (or today if Monday)
+    var d = new Date();
+    var day = d.getDay();
+    var diff = day === 0 ? 6 : day - 1; // days since last Monday
+    d.setDate(d.getDate() - diff);
+    d.setHours(0,0,0,0);
+    _store.setItem('gym-meso-start', d.toISOString().split('T')[0]);
+    return d;
+  }
+
+  function getCurrentMesoWeek() {
+    var start = getMesoStartDate();
+    var today = new Date();
+    today.setHours(0,0,0,0);
+    var diffDays = Math.floor((today - start) / (1000 * 60 * 60 * 24));
+    if (diffDays < 0) diffDays = 0;
+    var weekNum = Math.floor(diffDays / 7) % 4; // 0-3, cycles every 4 weeks
+    return weekNum;
+  }
+
+  const CURRENT_MESO_WEEK = getCurrentMesoWeek();
 
   // Day order for week display: Mon=1, Tue=2, Wed=3, Thu=4, Fri=5, Sat=6, Sun=0
   const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
@@ -1619,6 +1708,9 @@ body {
     let html = '<div class="hero-label">Today\'s Workout</div>';
     html += '<div class="hero-title">' + d.name + '</div>';
 
+    // Add mesocycle week intensity badge
+    var mesoInfo = MESO_WEEKS[CURRENT_MESO_WEEK];
+
     if (d.type === 'rest') {
       html += '<div class="hero-subtitle">Take it easy — prioritize mobility and recovery</div>';
       html += '<ul class="recovery-list">';
@@ -1629,6 +1721,8 @@ body {
       html += '</ul>';
     } else {
       html += '<div class="hero-subtitle">' + d.exercises.length + ' exercises · ' + (d.classAddon ? '+ ' + d.classAddon : '') + '</div>';
+      html += '<div class="meso-badge"><span class="meso-badge-week">' + mesoInfo.name.toUpperCase() + '</span> <span class="meso-badge-detail">' + mesoInfo.intensity + ' · ' + mesoInfo.rir + '</span></div>';
+      html += '<div class="meso-badge-cue">' + mesoInfo.cue + '</div>';
       html += '<div class="workout-list">';
       d.exercises.forEach(function(ex) {
         html += renderExerciseItem(ex, 'normal');
@@ -1821,6 +1915,8 @@ body {
   // ===== MESOCYCLE =====
   const mesoWeeksEl = document.getElementById('mesoWeeks');
   const mesoBar = document.getElementById('mesoBar');
+  const mesoCycleInfo = document.getElementById('mesoCycleInfo');
+  const mesoResetBtn = document.getElementById('mesoResetBtn');
 
   function renderMeso() {
     let html = '';
@@ -1833,8 +1929,29 @@ body {
     });
     mesoWeeksEl.innerHTML = html;
     mesoBar.style.width = ((CURRENT_MESO_WEEK + 1) * 25) + '%';
+
+    // Show cycle info
+    var start = getMesoStartDate();
+    var startStr = start.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    var cycleEnd = new Date(start);
+    cycleEnd.setDate(cycleEnd.getDate() + 27); // 4 weeks
+    var endStr = cycleEnd.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    mesoCycleInfo.textContent = 'Cycle: ' + startStr + ' – ' + endStr + ' · Auto-repeats every 4 weeks';
   }
   renderMeso();
+
+  // Reset cycle button
+  mesoResetBtn.addEventListener('click', function() {
+    // Set cycle start to this Monday (or today if Monday)
+    var d = new Date();
+    var day = d.getDay();
+    var diff = day === 0 ? 6 : day - 1;
+    d.setDate(d.getDate() - diff);
+    d.setHours(0,0,0,0);
+    _store.setItem('gym-meso-start', d.toISOString().split('T')[0]);
+    // Reload to reflect changes
+    window.location.reload();
+  });
 
   // ===== WARM-UP COLLAPSIBLE =====
   const warmupToggle = document.getElementById('warmupToggle');
