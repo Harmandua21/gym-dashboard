@@ -1476,7 +1476,7 @@ body {
     },
     2: { // Tuesday
       label: 'T', type: 'pull', name: 'Pull A (Heavy)',
-      classAddon: 'Boxing',
+      classAddon: 'Zumba',
       exercises: [
         { name: 'Weighted Pull-Ups', sets: '4×4-6', desc: 'Dead hang start. Chin over bar. Add weight via belt. Full ROM.' },
         { name: 'Bent Row', sets: '4×5-7', desc: '45° torso angle. Pull to lower chest. Squeeze shoulder blades 1 sec.' },
@@ -1513,7 +1513,7 @@ body {
     },
     5: { // Friday
       label: 'F', type: 'pull', name: 'Pull B (Volume)',
-      classAddon: 'Boxing',
+      classAddon: 'Yoga',
       exercises: [
         { name: 'Lat Pulldown', sets: '4×8-12', desc: 'Wide grip. Lean back slightly. Pull to upper chest. Squeeze lats.' },
         { name: 'Cable Row', sets: '3×10-12', desc: 'Seated, feet braced. Pull to navel. Retract scapulae. Pause 1 sec.' },
@@ -1720,7 +1720,7 @@ body {
       });
       html += '</ul>';
     } else {
-      html += '<div class="hero-subtitle">' + d.exercises.length + ' exercises · ' + (d.classAddon ? '+ ' + d.classAddon : '') + '</div>';
+      html += '<div class="hero-subtitle">' + d.exercises.length + ' exercises · ' + (d.classAddon ? 'then ' + d.classAddon : '') + '</div>';
       html += '<div class="meso-badge"><span class="meso-badge-week">' + mesoInfo.name.toUpperCase() + '</span> <span class="meso-badge-detail">' + mesoInfo.intensity + ' · ' + mesoInfo.rir + '</span></div>';
       html += '<div class="meso-badge-cue">' + mesoInfo.cue + '</div>';
       html += '<div class="workout-list">';
