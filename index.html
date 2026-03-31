@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="fr" data-theme="dark">
 <head>
 <!--
    ______                            __
@@ -645,7 +645,7 @@ body {
 }
 
 .day-btn .day-letter {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   color: var(--text-primary);
 }
@@ -720,7 +720,14 @@ body {
   text-align: center;
   border: 1px solid var(--border);
   transition: all var(--transition);
-  cursor: default;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.meso-week:hover {
+  border-color: var(--teal-glow);
+  background: var(--bg-elevated);
 }
 
 .meso-week.current {
@@ -766,6 +773,14 @@ body {
   background: linear-gradient(90deg, var(--teal), var(--green));
   border-radius: var(--radius-full);
   transition: width 0.5s ease;
+}
+
+.meso-manual-hint {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 6px;
+  font-style: italic;
 }
 
 /* ===== Progressive Overload ===== */
@@ -1157,11 +1172,11 @@ body {
       <div class="header-date">
         <div class="header-date-row">
           <span id="headerDate"></span>
-          <span class="log-saved-dot" id="logSavedDot" title="Today's log saved"></span>
+          <span class="log-saved-dot" id="logSavedDot" title="Log du jour sauvegardé"></span>
         </div>
         <div id="dayBadge"></div>
       </div>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+      <button class="theme-toggle" id="themeToggle" aria-label="Basculer mode sombre/clair">
         <svg id="moonIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>
         </svg>
@@ -1195,7 +1210,7 @@ body {
 
   <!-- ===== 3. WEEKLY SCHEDULE ===== -->
   <section class="section">
-    <div class="card-title">Weekly Schedule</div>
+    <div class="card-title">Programme de la Semaine</div>
     <div class="week-scroll" id="weekScroll">
       <!-- 7 day buttons injected by JS -->
     </div>
@@ -1207,13 +1222,14 @@ body {
   <!-- ===== 4. MESOCYCLE PROGRESS ===== -->
   <section class="section">
     <div class="card">
-      <div class="card-title">Mesocycle Progress — 4-Week Cycle</div>
+      <div class="card-title">Progression du Mésocycle — Cycle de 4 Semaines</div>
       <div class="meso-weeks" id="mesoWeeks"></div>
       <div class="meso-bar-track">
         <div class="meso-bar-fill" id="mesoBar"></div>
       </div>
+      <div class="meso-manual-hint">Appuyez sur une semaine pour la sélectionner manuellement</div>
       <div class="meso-cycle-info" id="mesoCycleInfo"></div>
-      <button class="meso-reset-btn" id="mesoResetBtn">Restart Cycle from Week 1</button>
+      <button class="meso-reset-btn" id="mesoResetBtn">↺ Recommencer depuis la Semaine 1</button>
     </div>
   </section>
 
@@ -1253,32 +1269,32 @@ body {
   <!-- ===== 6. WARM-UP PROTOCOL ===== -->
   <section class="section">
     <button class="collapsible-header" id="warmupToggle" aria-expanded="false" aria-controls="warmupBody">
-      <span>Warm-Up Protocol</span>
+      <span>Protocole d'Échauffement</span>
       <svg class="collapsible-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
     </button>
     <div class="collapsible-body" id="warmupBody">
       <div class="collapsible-body-inner">
         <div class="warmup-phase">
-          <div class="warmup-phase-title">Phase 1 — General (5 min)</div>
+          <div class="warmup-phase-title">Phase 1 — Général (5 min)</div>
           <ul class="warmup-phase-list">
-            <li>Treadmill or stationary bike at low-moderate effort</li>
-            <li>Raise core temperature, increase blood flow</li>
+            <li>Tapis de course ou vélo stationnaire à effort modéré</li>
+            <li>Élever la température du corps, augmenter la circulation sanguine</li>
           </ul>
         </div>
         <div class="warmup-phase">
           <div class="warmup-phase-title">Phase 2 — Activation</div>
           <ul class="warmup-phase-list">
             <li>Band pull-aparts × 15-20</li>
-            <li>Bodyweight squats × 10-15</li>
+            <li>Squats au poids du corps × 10-15</li>
             <li>Dead hangs × 20-30 sec</li>
           </ul>
         </div>
         <div class="warmup-phase">
-          <div class="warmup-phase-title">Phase 3 — Ramping Sets</div>
+          <div class="warmup-phase-title">Phase 3 — Séries de rampe</div>
           <ul class="warmup-phase-list">
-            <li>50% working weight × 10 reps</li>
-            <li>70% working weight × 5 reps</li>
-            <li>85% working weight × 2-3 reps</li>
+            <li>50% du poids de travail × 10 reps</li>
+            <li>70% du poids de travail × 5 reps</li>
+            <li>85% du poids de travail × 2-3 reps</li>
           </ul>
         </div>
       </div>
@@ -1287,39 +1303,39 @@ body {
 
   <!-- ===== 7. RECOVERY METRICS ===== -->
   <section class="section">
-    <div class="card-title">Recovery Metrics</div>
+    <div class="card-title">Métriques de Récupération</div>
     <div class="metrics-grid">
       <div class="metric-card">
         <svg class="metric-icon green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M20.42 4.58a5.4 5.4 0 00-7.65 0l-.77.78-.77-.78a5.4 5.4 0 00-7.65 7.65l.78.77L12 20.64l7.64-7.64.78-.77a5.4 5.4 0 000-7.65z"/>
         </svg>
-        <div class="metric-name">Resting HR</div>
+        <div class="metric-name">FC au Repos</div>
         <div class="metric-value">58 <span style="font-size:12px;font-weight:500;color:var(--text-secondary)">bpm</span><span class="metric-status green"></span></div>
-        <div class="metric-target">Target: 50-65 bpm</div>
+        <div class="metric-target">Cible : 50-65 bpm</div>
       </div>
       <div class="metric-card">
         <svg class="metric-icon green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>
         </svg>
-        <div class="metric-name">Sleep</div>
-        <div class="metric-value">8.2 <span style="font-size:12px;font-weight:500;color:var(--text-secondary)">hrs</span><span class="metric-status green"></span></div>
-        <div class="metric-target">Target: 7-9 hrs</div>
+        <div class="metric-name">Sommeil</div>
+        <div class="metric-value">8.2 <span style="font-size:12px;font-weight:500;color:var(--text-secondary)">h</span><span class="metric-status green"></span></div>
+        <div class="metric-target">Cible : 7-9 h</div>
       </div>
       <div class="metric-card">
         <svg class="metric-icon green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M4 16v-2a4 4 0 014-4h0a4 4 0 014 4v2"/><path d="M12 16v-2a4 4 0 014-4h0a4 4 0 014 4v2"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="6" r="2"/>
         </svg>
-        <div class="metric-name">Steps</div>
+        <div class="metric-name">Pas</div>
         <div class="metric-value">10.2<span style="font-size:12px;font-weight:500;color:var(--text-secondary)">K</span><span class="metric-status green"></span></div>
-        <div class="metric-target">Target: 8K-12K</div>
+        <div class="metric-target">Cible : 8K-12K</div>
       </div>
       <div class="metric-card">
         <svg class="metric-icon green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 12c-2-2.67-4-4-4-5.5a4 4 0 118 0c0 1.5-2 2.83-4 5.5z"/><path d="M12 21c-4-5.33-8-8-8-11a8 8 0 1116 0c0 3-4 5.67-8 11z"/>
         </svg>
-        <div class="metric-name">Soreness</div>
+        <div class="metric-name">Courbatures</div>
         <div class="metric-value">4<span style="font-size:12px;font-weight:500;color:var(--text-secondary)">/10</span><span class="metric-status green"></span></div>
-        <div class="metric-target">Target: 3-5/10</div>
+        <div class="metric-target">Cible : 3-5/10</div>
       </div>
     </div>
   </section>
@@ -1327,7 +1343,7 @@ body {
   <!-- ===== 8. SUPPLEMENTS ===== -->
   <section class="section">
     <div class="card">
-      <div class="card-title">Supplements Stack</div>
+      <div class="card-title">Stack de Suppléments</div>
       <div class="supp-list">
         <div class="supp-item">
           <svg class="supp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1335,8 +1351,8 @@ body {
             <line x1="7" y1="12" x2="17" y2="12"/>
           </svg>
           <div>
-            <div class="supp-name">Creatine — 5g</div>
-            <div class="supp-detail">Post-workout with protein shake</div>
+            <div class="supp-name">Créatine — 5g</div>
+            <div class="supp-detail">Post-entraînement avec shake protéiné</div>
           </div>
         </div>
         <div class="supp-item">
@@ -1345,8 +1361,8 @@ body {
             <line x1="7" y1="12" x2="17" y2="12"/>
           </svg>
           <div>
-            <div class="supp-name">Vitamin D3 — 2000-4000 IU</div>
-            <div class="supp-detail">With post-workout meal</div>
+            <div class="supp-name">Vitamine D3 — 2000-4000 UI</div>
+            <div class="supp-detail">Avec le repas post-entraînement</div>
           </div>
         </div>
         <div class="supp-item">
@@ -1355,8 +1371,8 @@ body {
             <line x1="7" y1="12" x2="17" y2="12"/>
           </svg>
           <div>
-            <div class="supp-name">Omega-3 — 2-3g EPA/DHA</div>
-            <div class="supp-detail">With post-workout meal</div>
+            <div class="supp-name">Oméga-3 — 2-3g EPA/DHA</div>
+            <div class="supp-detail">Avec le repas post-entraînement</div>
           </div>
         </div>
         <div class="supp-item">
@@ -1365,8 +1381,8 @@ body {
             <line x1="7" y1="12" x2="17" y2="12"/>
           </svg>
           <div>
-            <div class="supp-name">Magnesium — 200-400mg</div>
-            <div class="supp-detail">Before bed</div>
+            <div class="supp-name">Magnésium — 200-400mg</div>
+            <div class="supp-detail">Avant le coucher</div>
           </div>
         </div>
       </div>
@@ -1376,18 +1392,18 @@ body {
   <!-- ===== 9. NUTRITION TARGETS ===== -->
   <section class="section">
     <div class="card">
-      <div class="card-title">Nutrition Targets</div>
+      <div class="card-title">Objectifs Nutritionnels</div>
       <div class="nutrition-bars">
         <div class="nutri-row">
-          <div class="nutri-label"><span class="nutri-name">Protein</span><span class="nutri-range">1.6-2.2 g/kg</span></div>
+          <div class="nutri-label"><span class="nutri-name">Protéines</span><span class="nutri-range">1.6-2.2 g/kg</span></div>
           <div class="nutri-track"><div class="nutri-fill teal" style="width:78%"></div></div>
         </div>
         <div class="nutri-row">
-          <div class="nutri-label"><span class="nutri-name">Carbs</span><span class="nutri-range">4-6 g/kg</span></div>
+          <div class="nutri-label"><span class="nutri-name">Glucides</span><span class="nutri-range">4-6 g/kg</span></div>
           <div class="nutri-track"><div class="nutri-fill blue" style="width:68%"></div></div>
         </div>
         <div class="nutri-row">
-          <div class="nutri-label"><span class="nutri-name">Fats</span><span class="nutri-range">0.8-1.2 g/kg</span></div>
+          <div class="nutri-label"><span class="nutri-name">Lipides</span><span class="nutri-range">0.8-1.2 g/kg</span></div>
           <div class="nutri-track"><div class="nutri-fill orange" style="width:55%"></div></div>
         </div>
         <div class="nutri-row">
@@ -1400,32 +1416,32 @@ body {
 
   <!-- ===== 10. KEY PRINCIPLES ===== -->
   <section class="section">
-    <div class="card-title">Key Principles</div>
+    <div class="card-title">Principes Clés</div>
     <div class="principles-grid">
       <div class="principle-card">
         <svg class="principle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="20 6 9 17 4 12"/>
         </svg>
-        <div class="principle-text">Consistency &gt; Intensity</div>
+        <div class="principle-text">Régularité &gt; Intensité</div>
       </div>
       <div class="principle-card">
         <svg class="principle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
         </svg>
-        <div class="principle-text">Log Everything</div>
+        <div class="principle-text">Tout consigner</div>
       </div>
       <div class="principle-card">
         <svg class="principle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
           <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
         </svg>
-        <div class="principle-text">Deload Every 4th Week</div>
+        <div class="principle-text">Décharge chaque 4ème semaine</div>
       </div>
       <div class="principle-card">
         <svg class="principle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>
         </svg>
-        <div class="principle-text">Sleep 7.5+ Hours</div>
+        <div class="principle-text">Dormir 7h30+</div>
       </div>
     </div>
   </section>
@@ -1435,14 +1451,14 @@ body {
 <!-- ===== 11. FOOTER ===== -->
 <footer class="footer container">
   <a href="https://www.perplexity.ai/computer" target="_blank" rel="noopener noreferrer">Created with Perplexity Computer</a>
-  <div class="footer-updated">Last updated: March 2026</div>
+  <div class="footer-updated">Dernière mise à jour : mars 2026</div>
 </footer>
 
 <script>
 (function() {
   'use strict';
 
-  // Storage abstraction — uses persistent storage when available, falls back to in-memory
+  // Storage abstraction
   var _memStore = {};
   var _store = {
     getItem: function(k) {
@@ -1459,12 +1475,9 @@ body {
     }
   };
 
-
   // ===== DATA =====
   const SCHEDULE = {
-    1: { // Monday
-      label: 'M', type: 'push', name: 'Push A (Heavy)',
-      classAddon: 'Yoga',
+    1: { label: 'Lun', type: 'push', name: 'Push A (Heavy)', classAddon: 'Yoga',
       exercises: [
         { name: 'Bench Press', sets: '4×4-6', desc: 'Retract scapulae, arch upper back. Bar path: nipple line → lockout. Pause 1 sec at chest.' },
         { name: 'Incline DB Press', sets: '4×6-8', desc: '30-45° incline. Control the eccentric 2-3 sec. Full stretch at bottom, squeeze at top.' },
@@ -1474,9 +1487,7 @@ body {
         { name: 'Overhead Tricep Ext', sets: '3×8-10', desc: 'Keep elbows tight, pointed up. Full stretch at bottom. Cable or EZ-bar.' },
       ]
     },
-    2: { // Tuesday
-      label: 'T', type: 'pull', name: 'Pull A (Heavy)',
-      classAddon: 'Zumba',
+    2: { label: 'Mar', type: 'pull', name: 'Pull A (Heavy)', classAddon: 'Zumba',
       exercises: [
         { name: 'Weighted Pull-Ups', sets: '4×4-6', desc: 'Dead hang start. Chin over bar. Add weight via belt. Full ROM.' },
         { name: 'Bent Row', sets: '4×5-7', desc: '45° torso angle. Pull to lower chest. Squeeze shoulder blades 1 sec.' },
@@ -1486,9 +1497,7 @@ body {
         { name: 'Incline DB Curl', sets: '3×8-10', desc: 'Set bench 45°. Arms hang straight down. Supinate at top. Long stretch.' },
       ]
     },
-    3: { // Wednesday
-      label: 'W', type: 'legs', name: 'Legs A (Heavy)',
-      classAddon: 'Yoga',
+    3: { label: 'Mer', type: 'legs', name: 'Legs A (Heavy)', classAddon: 'Yoga',
       exercises: [
         { name: 'Back Squat', sets: '4×4-6', desc: 'High bar position. Break at hips and knees simultaneously. Below parallel.' },
         { name: 'Hip Thrust', sets: '4×6-8', desc: 'Upper back on bench. Drive through heels. Full hip extension. Pause at top.' },
@@ -1498,9 +1507,7 @@ body {
         { name: 'Hanging Leg Raise', sets: '3×10-12', desc: 'Dead hang. Bring knees to chest or straight legs to parallel. No swinging.' },
       ]
     },
-    4: { // Thursday
-      label: 'T', type: 'push', name: 'Push B (Volume)',
-      classAddon: 'Zumba',
+    4: { label: 'Jeu', type: 'push', name: 'Push B (Volume)', classAddon: 'Zumba',
       exercises: [
         { name: 'DB Bench', sets: '4×8-12', desc: 'Flat bench. Full stretch at bottom. Touch dumbbells at top. Controlled tempo.' },
         { name: 'Pec Deck', sets: '3×10-15', desc: 'Slight elbow bend. Squeeze chest at center. Slow eccentric 2-3 sec.' },
@@ -1511,9 +1518,7 @@ body {
         { name: 'Diamond Push-Ups', sets: '2×AMRAP', desc: 'Hands close together. Elbows track back. Full ROM. Go to failure.' },
       ]
     },
-    5: { // Friday
-      label: 'F', type: 'pull', name: 'Pull B (Volume)',
-      classAddon: 'Yoga',
+    5: { label: 'Ven', type: 'pull', name: 'Pull B (Volume)', classAddon: 'Yoga',
       exercises: [
         { name: 'Lat Pulldown', sets: '4×8-12', desc: 'Wide grip. Lean back slightly. Pull to upper chest. Squeeze lats.' },
         { name: 'Cable Row', sets: '3×10-12', desc: 'Seated, feet braced. Pull to navel. Retract scapulae. Pause 1 sec.' },
@@ -1524,9 +1529,7 @@ body {
         { name: 'Shrugs', sets: '3×12-15', desc: 'DB or barbell. Shrug straight up — not rolling. Hold top 1-2 sec.' },
       ]
     },
-    6: { // Saturday
-      label: 'S', type: 'legs', name: 'Legs B (Volume)',
-      classAddon: 'Yoga',
+    6: { label: 'Sam', type: 'legs', name: 'Legs B (Volume)', classAddon: 'Yoga',
       exercises: [
         { name: 'Leg Press', sets: '4×10-15', desc: 'Feet shoulder-width, mid-platform. Full ROM. Don\'t lock knees at top.' },
         { name: 'DB RDL', sets: '3×8-12', desc: 'Slight knee bend. Hinge at hips. Dumbbells track down shins. Feel hamstring stretch.' },
@@ -1537,67 +1540,67 @@ body {
         { name: 'Weighted Plank', sets: '3×45-60s', desc: 'Plate on upper back. Squeeze glutes. Flat back — no sagging. Breathe.' },
       ]
     },
-    0: { // Sunday
-      label: 'S', type: 'rest', name: 'Active Recovery',
-      classAddon: null,
-      exercises: []
-    }
+    0: { label: 'Dim', type: 'rest', name: 'Récupération Active', classAddon: null, exercises: [] }
   };
 
   const RECOVERY_ACTIVITIES = [
-    { text: '20-30 min walk', detail: 'zone 1-2 HR', icon: 'walk' },
-    { text: '10-15 min foam rolling', detail: '', icon: 'foam' },
-    { text: '10-15 min gentle yoga/stretching', detail: '', icon: 'yoga' },
-    { text: 'Contrast shower', detail: '2 min cold / 2 min warm × 3', icon: 'shower' },
+    { text: 'Marche 20-30 min', detail: 'FC zone 1-2', icon: 'walk' },
+    { text: 'Foam rolling 10-15 min', detail: '', icon: 'foam' },
+    { text: 'Yoga doux / étirements 10-15 min', detail: '', icon: 'yoga' },
+    { text: 'Douche contrastée', detail: '2 min froid / 2 min chaud × 3', icon: 'shower' },
   ];
 
   const MESO_WEEKS = [
-    { num: 'Wk 1', name: 'Intro', detail: '80% · 3 RIR', intensity: '80%', rir: '3 RIR', cue: 'Ease in — focus on form, build volume tolerance' },
-    { num: 'Wk 2', name: 'Building', detail: '90% · 2 RIR', intensity: '90%', rir: '2 RIR', cue: 'Push harder — add reps or slight weight from Week 1' },
-    { num: 'Wk 3', name: 'Peak', detail: '100% · 0-1 RIR', intensity: '100%', rir: '0-1 RIR', cue: 'All out — hit PRs, push to near failure on every set' },
-    { num: 'Wk 4', name: 'Deload', detail: '50-60% · 4-5 RIR', intensity: '50-60%', rir: '4-5 RIR', cue: 'Active recovery — half the weight, half the sets, let your body rebuild' },
+    { num: 'Sem 1', name: 'Intro', detail: '80% · 3 RIR', intensity: '80%', rir: '3 RIR', cue: 'Mise en route — focus sur la forme, construire la tolérance au volume' },
+    { num: 'Sem 2', name: 'Montée', detail: '90% · 2 RIR', intensity: '90%', rir: '2 RIR', cue: 'Poussez plus fort — ajoutez des reps ou un peu de poids vs Semaine 1' },
+    { num: 'Sem 3', name: 'Pic', detail: '100% · 0-1 RIR', intensity: '100%', rir: '0-1 RIR', cue: 'À fond — visez des PRs, poussez proche de l\'échec sur chaque série' },
+    { num: 'Sem 4', name: 'Décharge', detail: '50-60% · 4-5 RIR', intensity: '50-60%', rir: '4-5 RIR', cue: 'Récupération active — moitié du poids, moitié des séries, laissez le corps se reconstruire' },
   ];
 
-  // Auto-calculate mesocycle week from a stored start date
-  // The cycle repeats every 4 weeks forever
-  function getMesoStartDate() {
-    var saved = _store.getItem('gym-meso-start');
-    if (saved) return new Date(saved);
-    // Default: find the most recent Monday that starts a 4-week cycle
-    // Use today's date to anchor Week 1 starting this coming Monday (or today if Monday)
-    var d = new Date();
-    var day = d.getDay();
-    var diff = day === 0 ? 6 : day - 1; // days since last Monday
-    d.setDate(d.getDate() - diff);
-    d.setHours(0,0,0,0);
-    _store.setItem('gym-meso-start', d.toISOString().split('T')[0]);
-    return d;
-  }
-
+  // ===== MESOCYCLE WEEK — Manual override + auto-fallback =====
   function getCurrentMesoWeek() {
-    var start = getMesoStartDate();
+    // Check for manual override first
+    var manual = _store.getItem('gym-meso-manual-week');
+    if (manual !== null) {
+      var w = parseInt(manual);
+      if (w >= 0 && w <= 3) return w;
+    }
+    // Auto-calculate from start date
+    var saved = _store.getItem('gym-meso-start');
+    var start;
+    if (saved) {
+      start = new Date(saved);
+    } else {
+      var d = new Date();
+      var day = d.getDay();
+      var diff = day === 0 ? 6 : day - 1;
+      d.setDate(d.getDate() - diff);
+      d.setHours(0,0,0,0);
+      _store.setItem('gym-meso-start', d.toISOString().split('T')[0]);
+      start = d;
+    }
     var today = new Date();
     today.setHours(0,0,0,0);
     var diffDays = Math.floor((today - start) / (1000 * 60 * 60 * 24));
     if (diffDays < 0) diffDays = 0;
-    var weekNum = Math.floor(diffDays / 7) % 4; // 0-3, cycles every 4 weeks
-    return weekNum;
+    return Math.floor(diffDays / 7) % 4;
   }
 
-  const CURRENT_MESO_WEEK = getCurrentMesoWeek();
+  var CURRENT_MESO_WEEK = getCurrentMesoWeek();
 
-  // Day order for week display: Mon=1, Tue=2, Wed=3, Thu=4, Fri=5, Sat=6, Sun=0
+  // Day order: Mon→Sun
   const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
-  const DAY_LABELS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
   // ===== UTILITIES =====
   const now = new Date();
-  const todayDow = now.getDay(); // 0=Sunday
+  const todayDow = now.getDay();
+
+  // French date formatting
+  const FR_DAYS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+  const FR_MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 
   function formatDate(d) {
-    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-    return days[d.getDay()] + ', ' + months[d.getMonth()] + ' ' + d.getDate();
+    return FR_DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + FR_MONTHS[d.getMonth()];
   }
 
   function getTodayKey() {
@@ -1608,7 +1611,6 @@ body {
   }
 
   function parseSetsCount(setsStr) {
-    // Parse "4×4-6" → 4, "3×10-12" → 3, "2×AMRAP" → 2, "3×45-60s" → 3
     var match = setsStr.match(/^(\d+)×/);
     return match ? parseInt(match[1]) : 3;
   }
@@ -1635,7 +1637,7 @@ body {
 
   const todayData = SCHEDULE[todayDow];
   if (todayData.type === 'rest') {
-    dayBadgeEl.innerHTML = '<span class="rest-badge">REST DAY</span>';
+    dayBadgeEl.innerHTML = '<span class="rest-badge">REPOS</span>';
   } else {
     const typeColors = { push: 'var(--teal)', pull: 'var(--blue)', legs: 'var(--orange)' };
     dayBadgeEl.innerHTML = '<span class="rest-badge" style="background:' +
@@ -1643,19 +1645,13 @@ body {
       ';color:' + typeColors[todayData.type] + '">' + todayData.name.split('(')[0].trim().toUpperCase() + '</span>';
   }
 
-  // Check if today's log exists
   function updateLogSavedDot() {
     var key = 'gym-log-' + getTodayKey();
     try {
       var data = _store.getItem(key);
-      if (data) {
-        logSavedDot.classList.add('visible');
-      } else {
-        logSavedDot.classList.remove('visible');
-      }
-    } catch(e) {
-      // storage not available
-    }
+      if (data) { logSavedDot.classList.add('visible'); }
+      else { logSavedDot.classList.remove('visible'); }
+    } catch(e) {}
   }
   updateLogSavedDot();
 
@@ -1667,36 +1663,24 @@ body {
   function setTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
     document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'dark' ? '#141416' : '#F8F8FA');
-    if (theme === 'dark') {
-      moonIcon.style.display = '';
-      sunIcon.style.display = 'none';
-    } else {
-      moonIcon.style.display = 'none';
-      sunIcon.style.display = '';
-    }
+    if (theme === 'dark') { moonIcon.style.display = ''; sunIcon.style.display = 'none'; }
+    else { moonIcon.style.display = 'none'; sunIcon.style.display = ''; }
     _store.setItem('gym-theme', theme);
   }
-
-  // Restore theme
   var savedTheme = _store.getItem('gym-theme');
   if (savedTheme) setTheme(savedTheme);
-
   themeToggle.addEventListener('click', function() {
-    const current = document.documentElement.getAttribute('data-theme');
-    setTheme(current === 'dark' ? 'light' : 'dark');
+    setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
   });
 
   // ===== HERO CARD =====
   const heroCard = document.getElementById('heroCard');
 
-  function renderExerciseItem(ex, fontSize) {
-    var descClass = fontSize === 'small' ? 'workout-item-desc' : 'workout-item-desc';
+  function renderExerciseItem(ex) {
     var html = '<div class="workout-item">';
     html += '<div class="workout-item-left">';
     html += '<span class="workout-item-name">' + escapeHtml(ex.name) + '</span>';
-    if (ex.desc) {
-      html += '<span class="' + descClass + '">' + escapeHtml(ex.desc) + '</span>';
-    }
+    if (ex.desc) html += '<span class="workout-item-desc">' + escapeHtml(ex.desc) + '</span>';
     html += '</div>';
     html += '<span class="workout-item-sets">' + ex.sets + '</span>';
     html += '</div>';
@@ -1705,14 +1689,11 @@ body {
 
   function renderHero() {
     const d = SCHEDULE[todayDow];
-    let html = '<div class="hero-label">Today\'s Workout</div>';
-    html += '<div class="hero-title">' + d.name + '</div>';
-
-    // Add mesocycle week intensity badge
     var mesoInfo = MESO_WEEKS[CURRENT_MESO_WEEK];
-
+    let html = '<div class="hero-label">Entraînement du Jour</div>';
+    html += '<div class="hero-title">' + d.name + '</div>';
     if (d.type === 'rest') {
-      html += '<div class="hero-subtitle">Take it easy — prioritize mobility and recovery</div>';
+      html += '<div class="hero-subtitle">Repos — priorisez la mobilité et la récupération</div>';
       html += '<ul class="recovery-list">';
       RECOVERY_ACTIVITIES.forEach(function(a) {
         html += '<li class="recovery-item">' + getRecoveryIconSVG(a.icon) +
@@ -1720,16 +1701,14 @@ body {
       });
       html += '</ul>';
     } else {
-      html += '<div class="hero-subtitle">' + d.exercises.length + ' exercises · ' + (d.classAddon ? 'then ' + d.classAddon : '') + '</div>';
+      html += '<div class="hero-subtitle">' + d.exercises.length + ' exercices' + (d.classAddon ? ' · puis ' + d.classAddon : '') + '</div>';
       html += '<div class="meso-badge"><span class="meso-badge-week">' + mesoInfo.name.toUpperCase() + '</span> <span class="meso-badge-detail">' + mesoInfo.intensity + ' · ' + mesoInfo.rir + '</span></div>';
       html += '<div class="meso-badge-cue">' + mesoInfo.cue + '</div>';
       html += '<div class="workout-list">';
-      d.exercises.forEach(function(ex) {
-        html += renderExerciseItem(ex, 'normal');
-      });
+      d.exercises.forEach(function(ex) { html += renderExerciseItem(ex); });
       html += '</div>';
       if (d.classAddon) {
-        html += '<div class="class-addon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' + d.classAddon + ' Class</div>';
+        html += '<div class="class-addon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Cours ' + d.classAddon + '</div>';
       }
     }
     heroCard.innerHTML = html;
@@ -1741,24 +1720,15 @@ body {
   const todayKey = getTodayKey();
 
   function loadLogData() {
-    try {
-      var raw = _store.getItem('gym-log-' + todayKey);
-      if (raw) return JSON.parse(raw);
-    } catch(e) {}
+    try { var raw = _store.getItem('gym-log-' + todayKey); if (raw) return JSON.parse(raw); } catch(e) {}
     return null;
   }
-
   function saveLogData(data) {
-    try {
-      _store.setItem('gym-log-' + todayKey, JSON.stringify(data));
-    } catch(e) {}
+    try { _store.setItem('gym-log-' + todayKey, JSON.stringify(data)); } catch(e) {}
     updateLogSavedDot();
   }
-
   function clearLogData() {
-    try {
-      _store.removeItem('gym-log-' + todayKey);
-    } catch(e) {}
+    try { _store.removeItem('gym-log-' + todayKey); } catch(e) {}
     updateLogSavedDot();
   }
 
@@ -1775,10 +1745,7 @@ body {
       for (var s = 0; s < numSets; s++) {
         var wEl = document.getElementById('log-w-' + eIdx + '-' + s);
         var rEl = document.getElementById('log-r-' + eIdx + '-' + s);
-        setData.push({
-          weight: wEl ? wEl.value : '',
-          reps: rEl ? rEl.value : ''
-        });
+        setData.push({ weight: wEl ? wEl.value : '', reps: rEl ? rEl.value : '' });
       }
       data.exercises.push({ name: ex.name, sets: setData });
     });
@@ -1789,23 +1756,21 @@ body {
     var d = SCHEDULE[todayDow];
     var saved = loadLogData();
     var html = '<div class="log-header">';
-    html += '<div class="card-title" style="margin-bottom:0">Today\'s Log</div>';
+    html += '<div class="card-title" style="margin-bottom:0">Log du Jour</div>';
     html += '<span style="font-size:11px;color:var(--text-muted)">' + todayKey + '</span>';
     html += '</div>';
 
     if (d.type === 'rest') {
-      html += '<div style="font-size:13px;color:var(--text-secondary);margin-bottom:12px">Rest day — jot down recovery notes</div>';
+      html += '<div style="font-size:13px;color:var(--text-secondary);margin-bottom:12px">Jour de repos — notez vos observations de récupération</div>';
       var notesVal = (saved && saved.notes) ? escapeHtml(saved.notes) : '';
-      html += '<textarea id="logNotes" class="log-notes" placeholder="How are you feeling? Any soreness? Sleep quality?">' + notesVal + '</textarea>';
+      html += '<textarea id="logNotes" class="log-notes" placeholder="Comment vous sentez-vous ? Courbatures ? Qualité du sommeil ?">' + notesVal + '</textarea>';
     } else {
       d.exercises.forEach(function(ex, eIdx) {
         var numSets = parseSetsCount(ex.sets);
         var savedEx = (saved && saved.exercises && saved.exercises[eIdx]) ? saved.exercises[eIdx] : null;
         html += '<div class="log-exercise">';
         html += '<div class="log-ex-header"><span class="log-ex-name">' + escapeHtml(ex.name) + '</span><span class="log-ex-scheme">' + ex.sets + '</span></div>';
-        if (ex.desc) {
-          html += '<div class="log-ex-desc">' + escapeHtml(ex.desc) + '</div>';
-        }
+        if (ex.desc) html += '<div class="log-ex-desc">' + escapeHtml(ex.desc) + '</div>';
         html += '<div class="log-sets-row">';
         for (var s = 0; s < numSets; s++) {
           var wVal = (savedEx && savedEx.sets && savedEx.sets[s]) ? savedEx.sets[s].weight : '';
@@ -1817,31 +1782,25 @@ body {
           html += '<input type="number" id="log-r-' + eIdx + '-' + s + '" class="log-input" placeholder="reps" inputmode="numeric" value="' + escapeHtml(String(rVal)) + '">';
           html += '</div>';
         }
-        html += '</div>'; // log-sets-row
-        html += '</div>'; // log-exercise
+        html += '</div></div>';
       });
     }
 
     html += '<div class="log-btns">';
-    html += '<button class="log-btn log-btn-save" id="logSaveBtn">Save Log</button>';
-    html += '<button class="log-btn log-btn-clear" id="logClearBtn">Clear</button>';
+    html += '<button class="log-btn log-btn-save" id="logSaveBtn">Sauvegarder</button>';
+    html += '<button class="log-btn log-btn-clear" id="logClearBtn">Effacer</button>';
     html += '</div>';
-    html += '<div class="log-saved-msg" id="logSavedMsg">Log saved!</div>';
-
+    html += '<div class="log-saved-msg" id="logSavedMsg">Log sauvegardé !</div>';
     logCard.innerHTML = html;
 
-    // Bind buttons
     document.getElementById('logSaveBtn').addEventListener('click', function() {
-      var data = collectLogData();
-      saveLogData(data);
+      saveLogData(collectLogData());
       var msg = document.getElementById('logSavedMsg');
       msg.classList.add('show');
       setTimeout(function() { msg.classList.remove('show'); }, 2000);
     });
-
     document.getElementById('logClearBtn').addEventListener('click', function() {
-      clearLogData();
-      renderLog();
+      clearLogData(); renderLog();
     });
   }
   renderLog();
@@ -1854,21 +1813,18 @@ body {
 
   function renderWeek() {
     let html = '';
-    WEEK_ORDER.forEach(function(dow, idx) {
+    WEEK_ORDER.forEach(function(dow) {
       const d = SCHEDULE[dow];
       const isToday = dow === todayDow;
-      html += '<button class="day-btn' + (isToday ? ' active' : '') + '" data-dow="' + dow + '" data-type="' + d.type + '" aria-label="' + DAY_LABELS[idx] + ' - ' + d.name + '">';
-      html += '<span class="day-letter">' + DAY_LABELS[idx] + '</span>';
-      html += '<span class="day-type">' + (d.type === 'rest' ? 'Rest' : d.type.charAt(0).toUpperCase() + d.type.slice(1)) + '</span>';
+      html += '<button class="day-btn' + (isToday ? ' active' : '') + '" data-dow="' + dow + '" data-type="' + d.type + '" aria-label="' + d.label + ' - ' + d.name + '">';
+      html += '<span class="day-letter">' + d.label + '</span>';
+      html += '<span class="day-type">' + (d.type === 'rest' ? 'Repos' : d.type.charAt(0).toUpperCase() + d.type.slice(1)) + '</span>';
       html += '</button>';
     });
     weekScroll.innerHTML = html;
-
-    // Add click handlers
     weekScroll.querySelectorAll('.day-btn').forEach(function(btn) {
       btn.addEventListener('click', function() {
-        const dow = parseInt(this.getAttribute('data-dow'));
-        toggleDayExpand(dow);
+        toggleDayExpand(parseInt(this.getAttribute('data-dow')));
       });
     });
   }
@@ -1881,47 +1837,45 @@ body {
       return;
     }
     selectedDay = dow;
-    // Update selected visual state
     weekScroll.querySelectorAll('.day-btn').forEach(function(b) { b.classList.remove('selected'); });
     weekScroll.querySelector('.day-btn[data-dow="' + dow + '"]').classList.add('selected');
     const d = SCHEDULE[dow];
     let html = '';
-
     if (d.type === 'rest') {
-      html = '<div style="font-size:13px;color:var(--text-secondary);padding:4px 0">Active Recovery — Walk, foam roll, stretch, contrast shower</div>';
+      html = '<div style="font-size:13px;color:var(--text-secondary);padding:4px 0">Récupération Active — marche, foam rolling, étirements, douche contrastée</div>';
     } else {
       html = '<div style="font-size:13px;font-weight:700;margin-bottom:8px">' + d.name + '</div>';
       html += '<div class="workout-list" style="margin-bottom:8px">';
-      d.exercises.forEach(function(ex) {
-        html += renderExerciseItem(ex, 'small');
-      });
+      d.exercises.forEach(function(ex) { html += renderExerciseItem(ex); });
       html += '</div>';
       if (d.classAddon) {
-        html += '<div class="class-addon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' + d.classAddon + ' Class</div>';
+        html += '<div class="class-addon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Cours ' + d.classAddon + '</div>';
       }
     }
-
     dayExpandInner.innerHTML = html;
-
-    // Use requestAnimationFrame for smooth transition
     if (!dayExpand.classList.contains('open')) {
-      requestAnimationFrame(function() {
-        dayExpand.classList.add('open');
-      });
+      requestAnimationFrame(function() { dayExpand.classList.add('open'); });
     }
   }
   renderWeek();
 
-  // ===== MESOCYCLE =====
+  // ===== MESOCYCLE — Manual week selection =====
   const mesoWeeksEl = document.getElementById('mesoWeeks');
   const mesoBar = document.getElementById('mesoBar');
   const mesoCycleInfo = document.getElementById('mesoCycleInfo');
   const mesoResetBtn = document.getElementById('mesoResetBtn');
 
+  function setMesoWeek(weekIndex) {
+    CURRENT_MESO_WEEK = weekIndex;
+    _store.setItem('gym-meso-manual-week', String(weekIndex));
+    renderMeso();
+    renderHero(); // update hero badge too
+  }
+
   function renderMeso() {
     let html = '';
     MESO_WEEKS.forEach(function(w, i) {
-      html += '<div class="meso-week' + (i === CURRENT_MESO_WEEK ? ' current' : '') + '">';
+      html += '<div class="meso-week' + (i === CURRENT_MESO_WEEK ? ' current' : '') + '" data-week="' + i + '" role="button" tabindex="0" aria-label="Sélectionner ' + w.num + '">';
       html += '<div class="meso-week-num">' + w.num + '</div>';
       html += '<div class="meso-week-name">' + w.name + '</div>';
       html += '<div class="meso-week-detail">' + w.detail + '</div>';
@@ -1930,58 +1884,59 @@ body {
     mesoWeeksEl.innerHTML = html;
     mesoBar.style.width = ((CURRENT_MESO_WEEK + 1) * 25) + '%';
 
-    // Show cycle info
-    var start = getMesoStartDate();
-    var startStr = start.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    var cycleEnd = new Date(start);
-    cycleEnd.setDate(cycleEnd.getDate() + 27); // 4 weeks
-    var endStr = cycleEnd.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    mesoCycleInfo.textContent = 'Cycle: ' + startStr + ' – ' + endStr + ' · Auto-repeats every 4 weeks';
+    // Bind click on each week card
+    mesoWeeksEl.querySelectorAll('.meso-week').forEach(function(el) {
+      el.addEventListener('click', function() {
+        setMesoWeek(parseInt(this.getAttribute('data-week')));
+      });
+      el.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          setMesoWeek(parseInt(this.getAttribute('data-week')));
+        }
+      });
+    });
+
+    // Cycle info
+    var isManual = _store.getItem('gym-meso-manual-week') !== null;
+    mesoCycleInfo.textContent = isManual
+      ? 'Semaine choisie manuellement · ' + MESO_WEEKS[CURRENT_MESO_WEEK].cue.substring(0, 40) + '…'
+      : 'Calculé automatiquement · se répète toutes les 4 semaines';
   }
   renderMeso();
 
-  // Reset cycle button
+  // Reset — clears manual override + resets start date to this Monday
   mesoResetBtn.addEventListener('click', function() {
-    // Set cycle start to this Monday (or today if Monday)
+    _store.removeItem('gym-meso-manual-week');
     var d = new Date();
     var day = d.getDay();
     var diff = day === 0 ? 6 : day - 1;
     d.setDate(d.getDate() - diff);
     d.setHours(0,0,0,0);
     _store.setItem('gym-meso-start', d.toISOString().split('T')[0]);
-    // Reload to reflect changes
-    window.location.reload();
+    CURRENT_MESO_WEEK = getCurrentMesoWeek();
+    renderMeso();
+    renderHero();
   });
 
   // ===== WARM-UP COLLAPSIBLE =====
   const warmupToggle = document.getElementById('warmupToggle');
   const warmupBody = document.getElementById('warmupBody');
-
   warmupToggle.addEventListener('click', function() {
     const isOpen = this.classList.contains('open');
     this.classList.toggle('open');
     this.setAttribute('aria-expanded', !isOpen);
-
-    if (!isOpen) {
-      warmupBody.style.maxHeight = warmupBody.scrollHeight + 'px';
-    } else {
-      warmupBody.style.maxHeight = '0';
-    }
+    warmupBody.style.maxHeight = isOpen ? '0' : warmupBody.scrollHeight + 'px';
   });
 
-  // ===== SERVICE WORKER REGISTRATION =====
+  // ===== SERVICE WORKER =====
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function() {
-      navigator.serviceWorker.register('./sw.js').then(function(reg) {
-        console.log('SW registered:', reg.scope);
-      }).catch(function(err) {
-        console.log('SW registration failed:', err);
-      });
+      navigator.serviceWorker.register('./sw.js').catch(function() {});
     });
   }
 
 })();
 </script>
-
 </body>
 </html>
